@@ -1,0 +1,45 @@
+Project image_motion_studio {
+  database_type: 'SQLite'
+  Note: 'Local prototype ERD for an invite-only image-to-video studio.'
+}
+
+Table waitlist {
+  id integer [pk, increment]
+  email text [not null, unique]
+  name text
+  intended_use text [note: 'Max 500 chars']
+  created_at text [not null]
+}
+
+Table projects {
+  id integer [pk, increment]
+  title text [not null]
+  description text [not null, note: 'Max 500 chars']
+  category text [not null, note: 'Max 30 chars']
+  icon text [not null, note: 'One of 20 preset icons']
+  created_at text [not null]
+  updated_at text [not null]
+}
+
+Table assets {
+  id integer [pk, increment]
+  project_id integer [not null, ref: > projects.id]
+  title text [not null]
+  description text [not null, note: 'Max 500 chars']
+  image_url text [not null]
+  video_url text
+  initial_prompt text [not null, note: 'Locked after submit']
+  status text [not null, note: 'processing | ready | failed']
+  prompt_locked integer [not null]
+  created_at text [not null]
+  updated_at text [not null]
+}
+
+Table comments {
+  id integer [pk, increment]
+  asset_id integer [not null, ref: > assets.id]
+  body text [not null, note: 'Prompt/version instruction']
+  version integer [not null]
+  is_initial integer [not null]
+  created_at text [not null]
+}

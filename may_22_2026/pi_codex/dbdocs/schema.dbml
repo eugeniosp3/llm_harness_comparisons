@@ -1,0 +1,44 @@
+Project frameforge {
+  database_type: 'SQLite'
+  Note: 'MVP persists waitlist locally. Studio tables document the production migration path from browser demo state.'
+}
+
+Table waitlist_entries {
+  id integer [pk, increment]
+  name text [not null]
+  email text [not null, unique]
+  use_case text [not null]
+  created_at text [not null]
+}
+
+Table projects {
+  id text [pk]
+  title text [not null]
+  category text [not null, note: 'Max 30 characters']
+  icon text [not null]
+  description text [note: 'Max 500 characters']
+  created_at text [not null]
+}
+
+Table images {
+  id text [pk]
+  project_id text [not null, ref: > projects.id]
+  title text [not null]
+  description text [note: 'Max 500 characters']
+  source_url text [not null, note: 'Bundled media route or locally uploaded file route']
+  status text [not null, note: 'empty | generating | ready | error']
+  created_at text [not null]
+  updated_at text [not null]
+}
+
+Table video_versions {
+  id text [pk]
+  image_id text [not null, ref: > images.id]
+  label text [not null]
+  prompt text [not null]
+  optimized_system_prompt text [note: 'Application-level protected prompt from lib/constants.ts']
+  status text [not null, note: 'submitted | generating | ready | error']
+  output_asset_path text
+  credit_cost integer [not null, default: 10]
+  created_at text [not null]
+}

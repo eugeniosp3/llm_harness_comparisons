@@ -1,0 +1,75 @@
+// Ferrotype — DBML schema (for dbdocs.io)
+// Render: https://dbdocs.io  (`dbdocs build db/schema.dbml`)
+
+Project ferrotype {
+  database_type: 'SQLite'
+  Note: 'Image → Video Studio. Single guest user. Generation is a fake job pipeline in this demo.'
+}
+
+Table waitlist {
+  id integer [pk, increment]
+  name text [not null]
+  email text [not null, unique]
+  use_case text
+  created_at integer [not null, note: 'unix epoch ms']
+}
+
+Table settings {
+  user_id text [pk, default: 'guest']
+  theme text [not null, default: 'dark', note: 'dark | light']
+  email text
+  phone text
+  card_last4 text [note: 'demo only — never store real cards']
+  card_exp text
+  credits integer [not null, default: 30]
+  telemetry_visible integer [not null, default: 1]
+  updated_at integer [not null]
+}
+
+Table projects {
+  id text [pk, note: 'uuid v4']
+  user_id text [not null, default: 'guest']
+  title text [not null]
+  category text [not null, note: 'max 30 chars']
+  description text [note: 'max 500 chars']
+  icon text [not null, note: 'lucide glyph name']
+  created_at integer [not null]
+  updated_at integer [not null]
+}
+
+Table images {
+  id text [pk]
+  project_id text [not null, ref: > projects.id]
+  title text [not null]
+  description text [note: 'max 500 chars']
+  source_path text [not null, note: 'relative path under /public']
+  video_path text [note: 'set when latest version is rendered']
+  current_version_id text [ref: > comments.id]
+  status text [not null, default: 'idle', note: 'idle | queued | processing | done | failed']
+  created_at integer [not null]
+  updated_at integer [not null]
+}
+
+Table comments {
+  id text [pk]
+  image_id text [not null, ref: > images.id]
+  body text [not null, note: 'user prompt or refinement']
+  is_initial integer [not null, default: 0, note: '1 = initial prompt']
+  version_label text [not null, note: 'v1, v2, ...']
+  video_path text [note: 'rendered output for this version']
+  rendered_prompt text [note: 'full system + chained prompt persisted at send time']
+  created_at integer [not null]
+}
+
+Table jobs {
+  id text [pk]
+  image_id text [not null, ref: > images.id]
+  comment_id text [not null, ref: > comments.id]
+  status text [not null, note: 'queued | processing | done | failed']
+  started_at integer
+  finished_at integer
+  error text
+  created_at integer [not null]
+}
+
+Ref: images.current_version_id > comments.id

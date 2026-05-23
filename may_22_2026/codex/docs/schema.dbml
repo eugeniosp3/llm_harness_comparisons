@@ -1,0 +1,65 @@
+Project codex_cli {
+  database_type: "SQLite"
+  Note: "Prototype schema for the local waitlist and planned Studio data model."
+}
+
+Table waitlist_entries {
+  id integer [pk, increment]
+  email text [not null, unique]
+  name text
+  role text
+  use_case text
+  company text
+  created_at text [not null]
+}
+
+Table projects {
+  id text [pk]
+  title text [not null]
+  description text
+  category text [not null, note: "Max 30 characters"]
+  icon text [not null, note: "One of 20 curated icon presets"]
+  created_at text [not null]
+}
+
+Table images {
+  id text [pk]
+  project_id text [not null, ref: > projects.id]
+  title text [not null]
+  description text
+  source_url text [not null]
+  submitted boolean [not null]
+  prompt text
+  created_at text [not null]
+}
+
+Table video_versions {
+  id text [pk]
+  image_id text [not null, ref: > images.id]
+  version_number integer [not null]
+  instruction text [not null]
+  status text [not null, note: "not_generated, processing, ready, failed, deleted"]
+  video_url text
+  credit_cost integer [not null]
+  is_current boolean [not null]
+  created_at text [not null]
+}
+
+Table generation_jobs {
+  id text [pk]
+  video_version_id text [not null, ref: > video_versions.id]
+  policy_version text [not null]
+  status text [not null, note: "queued, processing, ready, failed"]
+  credit_cost integer [not null]
+  created_at text [not null]
+}
+
+Table settings {
+  id integer [pk]
+  email text
+  contact_name text
+  company text
+  theme text [not null, note: "dark or light demo preference"]
+  card_last4 text
+  updated_at text [not null]
+}

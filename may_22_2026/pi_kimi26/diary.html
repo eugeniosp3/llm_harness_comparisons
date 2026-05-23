@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Diary — Cinematic Still to Motion</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      padding: 40px;
+    }
+    .header {
+      border-bottom: 1px solid #333;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .header .subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .column {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .column-header {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.creative { background: #f59e0b; }
+    .dot.cynical { background: #ef4444; }
+    .dot.pragmatic { background: #10b981; }
+    .dot.final { background: #3b82f6; }
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #272727;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: default;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #444; }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .card-body {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .card-body code {
+      background: #222;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', monospace;
+      font-size: 12px;
+    }
+    .timestamp {
+      font-size: 11px;
+      color: #666;
+      margin-top: 8px;
+    }
+    .swatch-bar {
+      display: flex; gap: 6px; margin: 12px 0;
+    }
+    .swatch {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      position: relative;
+    }
+    .swatch span {
+      position: absolute; bottom: -18px; left: 0;
+      font-size: 9px; color: #666; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Project Diary — Cinematic Still to Motion</h1>
+    <div class="subtitle">Image-to-video generation platform | 5-pass analysis &amp; implementation</div>
+  </div>
+
+  <div style="margin-bottom: 30px;">
+    <div class="column-header"><div class="dot" style="background:#fff"></div> Style Palette Extracted from Assets</div>
+    <div class="swatch-bar">
+      <div class="swatch" style="background:#0a0a0a"><span>Void</span></div>
+      <div class="swatch" style="background:#1a1a1a"><span>Dark</span></div>
+      <div class="swatch" style="background:#2a2a2a"><span>Charcoal</span></div>
+      <div class="swatch" style="background:#52c4d6"><span>Cyan</span></div>
+      <div class="swatch" style="background:#d4652a"><span>Burnt</span></div>
+      <div class="swatch" style="background:#f5b726"><span>Amber</span></div>
+      <div class="swatch" style="background:#c0c0c0"><span>Silver</span></div>
+    </div>
+    <p style="font-size:12px;color:#666;">
+      Extracted from: me.png (burnt orange cap, blue jacket, dark beard), shirt.png (stealth camo grayscale), watch.png (amber strap, silver titanium, cyan data glyphs).
+      Video: grayscale landscape with cyan river, orange-lit train windows. Mood: cinematic, dark, premium, functional.
+    </p>
+  </div>
+
+  <div class="board">
+
+    <!-- RUN 1: Creative -->
+    <div class="column">
+      <div class="column-header"><div class="dot creative"></div> Run 1 — Creative Vision</div>
+      <div class="card">
+        <div class="card-title">Overall Philosophy</div>
+        <div class="card-body">
+          Treat this not as a web app but as a creative instrument. The landing page's scroll-driven video is the "hero shot"—like a F1 car reveal where the chassis emerges as you scroll. The Studio is a darkroom. Navigation between [All Projects] → [Project] → [Image Editor] should feel like zooming into a creative universe, not clicking links.
+        </div>
+        <div class="timestamp">2025-05-22</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Landing Page — The Reveal</div>
+        <div class="card-body">
+          Video wallpaper: 0:00–0:08.75, no audio. Scroll drives frame advancement bidirectionally (Lenis smooth scroll + IntersectionObserver + requestAnimationFrame scrubber). A glassmorphic card floats right-center with frosted blur, thin 0.5px silver border, subtle inner glow. Pricing shown as "credit packs" — Starter (10), Creator (50), Studio (200) — with hover reveals. Waitlist form minimal: email only, success state morphs into "You're in."
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Studio — Darkroom Aesthetic</div>
+        <div class="card-body">
+          Nested navigation without URL changes — feels like zooming layers. All Projects = gallery wall. Project = film strip of images. Editor = split canvas (image left, video right). Comments-as-version-history visualized as a vertical timeline with color-coded states (pending, generating, complete). Full-screen viewers use a cinematic black overlay with "ESC to close" hint.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">System Prompt Design</div>
+        <div class="card-body">
+          Pre-optimized prompt baked in: "Animate this still image into a cinematic scene. Apply subtle camera movement (slow dolly, gentle pan), atmospheric effects (mist, light rays, water motion if applicable), and natural object animation. Maintain the original art style and color palette. Do not generate new subjects, faces, text, or change the composition dramatically. Output a seamless 8-second loop-ready video."
+          User prompt appends as: "Additional direction: [user input]". This keeps jailbreaking hard — the framing is locked.
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN 2: Cynical -->
+    <div class="column">
+      <div class="column-header"><div class="dot cynical"></div> Run 2 — Cynical Audit</div>
+      <div class="card">
+        <div class="card-title">What's Going to Break</div>
+        <div class="card-body">
+          Scroll-driven video will stutter on low-end devices. The 8.75s frame count at 30fps = 262 frames — decoding all at once will tank performance. Need frame extraction or canvas-based rendering, or just use <code>video.currentTime</code> scrubbing which is what everyone actually does. Glassmorphism fails accessibility — text contrast will be WCAG 2.1 AA fail. The nested nav without URLs breaks shareability, refresh, and back button. No auth = no real user isolation — "projects" are just localStorage fantasies unless we namespace by browser fingerprint (creepy) or accept it's all one shared demo state.
+        </div>
+        <div class="timestamp">2025-05-22</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Scope Creep Landmines</div>
+        <div class="card-body">
+          "Waitlist to sqlite" implies a backend. But no auth means anyone can hit the waitlist endpoint = spam vector. "Credit card form in settings" is a full Stripe integration—massive scope. "Comments as version history" with re-prompting implies a job queue system—where do the videos actually generate? We have no AI video API wired up. SQLite on serverless (Vercel) requires careful config. The 20 icons — who maintains them? What if user wants a 21st?
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">What Gets Cut</div>
+        <div class="card-body">
+          Real payments → mock/demo credit display. Actual video generation → mock with realistic loading states and placeholder. Multi-tenancy → single shared state with localStorage persistence ("demo mode"). Complex auth → simple session cookie or nothing. Credit card form → visual placeholder only. 20 icons → use Lucide React, pick 20, done.
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN 3: Pragmatic -->
+    <div class="column">
+      <div class="column-header"><div class="dot pragmatic"></div> Run 3 — Pragmatic Blueprint</div>
+      <div class="card">
+        <div class="card-title">Stack Decisions</div>
+        <div class="card-body">
+          <strong>Next.js 14</strong> App Router (cleaner nested layouts). <strong>SQLite</strong> via <code>better-sqlite3</code> or <code>libsql</code> for local dev. <strong>Tailwind</strong> + <code>tailwindcss-animate</code> + <code>clsx</code>/<code>tailwind-merge</code>. <strong>Lucide React</strong> for the 20 icons. <strong>shadcn/ui</strong> as base component layer — Dialog, Button, Input, Card, Tabs. <strong>Framer Motion</strong> for page transitions and nested nav zoom. <strong>Zustand</strong> for client state (projects, images, comments). Video scrubbing: native <code>&lt;video&gt;</code> element with scroll-linked <code>currentTime</code> — no canvas, no frames, just works.
+        </div>
+        <div class="timestamp">2025-05-22</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Data Model (SQLite)</div>
+        <div class="card-body">
+          <code>projects</code> (id, title, description, category, icon, created_at)<br>
+          <code>images</code> (id, project_id, title, description, image_path, prompt, status, created_at)<br>
+          <code>comments</code> (id, image_id, content, version_number, created_at)<br>
+          <code>waitlist</code> (id, email, created_at)<br>
+          <code>settings</code> (id, theme, email, contact_info)<br>
+          Relations: projects → images (1:N), images → comments (1:N), comments ordered by version_number DESC.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Route Structure</div>
+        <div class="card-body">
+          <code>/</code> — Landing (scroll video + glassmorphic pricing + waitlist)<br>
+          <code>/studio</code> — Redirects to /studio/projects<br>
+          <code>/studio/projects</code> — All Projects grid (create, delete, edit)<br>
+          <code>/studio/projects/[id]</code> — Project detail with images<br>
+          <code>/studio/projects/[id]/images/[imageId]</code> — Editor (split view, comments, prompt)<br>
+          <code>/studio/settings</code> — Settings (mock credit card, theme, logout)
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Accessibility Fixes</div>
+        <div class="card-body">
+          Glassmorphic cards: add <code>bg-black/40</code> behind blur to ensure contrast. Use <code>backdrop-blur-xl</code> not <code>backdrop-blur-md</code> for stronger separation. All interactive elements have visible focus rings. Reduced motion media query for scroll video — fallback to autoplay. Keyboard nav for image lightbox (Escape, arrows). ARIA labels on icon buttons.
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN 4: Creative (refined) -->
+    <div class="column">
+      <div class="column-header"><div class="dot creative"></div> Run 4 — Creative Polish</div>
+      <div class="card">
+        <div class="card-title">Micro-interactions</div>
+        <div class="card-body">
+          Project cards: on hover, the icon subtly animates (scale 1.05, glow). Image upload: drag-and-drop zone with ripple effect on drop. Editor split view: divider is a 1px cyan line with a grab handle that glows on hover. When video is generating, the placeholder pulses with a "generative" shader-like gradient animation (CSS only, no WebGL). Comment timeline: each version node is a dot connected by a faint line — current version glows amber.
+        </div>
+        <div class="timestamp">2025-05-22</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Typography & Spacing</div>
+        <div class="card-body">
+          Font: Inter (Google Fonts) with tight tracking on headings (-0.02em). Monospace for metadata, version numbers, credit counts — JetBrains Mono. Landing page text sizes: 64px hero, 18px body. Studio: 24px page titles, 14px body, 12px metadata. Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96. Border radius: 8px (buttons), 12px (cards), 16px (modals), 24px (large panels). No sharp corners anywhere.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Color System (Thematic)</div>
+        <div class="card-body">
+          Dark: <code>#0a0a0a</code> (void), <code>#141414</code> (panel), <code>#1e1e1e</code> (elevated), <code>#2a2a2a</code> (border).<br>
+          Accent: <code>#52c4d6</code> (cyan — link to video river), <code>#d4652a</code> (burnt orange — CTA), <code>#f5b726</code> (amber — active/generating).<br>
+          Text: <code>#ffffff</code> (primary), <code>#b0b0b0</code> (secondary), <code>#666666</code> (tertiary).<br>
+          Glass: <code>rgba(255,255,255,0.05)</code> bg + <code>backdrop-blur-xl</code> + 1px <code>rgba(255,255,255,0.08)</code> border.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">The 20 Lucide Icons</div>
+        <div class="card-body">
+          Zap, Camera, Film, Image, Layers, Palette, Sparkles, Mountain, TreePine, Waves, Sunrise, Cloud, Plane, Car, Bike, Music, Coffee, Briefcase, Heart, Globe — covering nature, travel, urban, creative, lifestyle, business, wellness, global themes.
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN 5: Final Implementation -->
+    <div class="column">
+      <div class="column-header"><div class="dot final"></div> Run 5 — Implementation</div>
+      <div class="card">
+        <div class="card-title">Phase 1: Foundation</div>
+        <div class="card-body">
+          Initialized Next.js 16 + TypeScript, installed better-sqlite3, framer-motion, lucide-react, zustand. Tailwind v4 with custom theme tokens. SQLite schema with 5 tables. .env and .gitignore set. All base components wired.
+        </div>
+        <div class="timestamp">Complete</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Phase 2: Landing Page</div>
+        <div class="card-body">
+          Scroll-scrubbed video hero (0–8.75s clamp, muted). Glassmorphic card with strong blur tier. Metered pricing (Starter/Creator/Studio). Waitlist form persists to SQLite. Build passes.
+        </div>
+        <div class="timestamp">Complete</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Phase 3: Studio Core</div>
+        <div class="card-body">
+          Nested routes: /studio/projects → [id] → images/[id]. Projects CRUD with 20 icons, category 30 chars, desc 500 chars. Image upload with file storage. Editor: split view, fullscreen tap, placeholder states, generating spinner + shimmer. Locked system prompt displayed with Lock icon.
+        </div>
+        <div class="timestamp">Complete</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Phase 4: QA + Polish</div>
+        <div class="card-body">
+          DbDocs ERD (dbdiagram.md). 3 subagent critiques: bullish, fence, hater — findings applied (foreign_keys PRAGMA, motion.main key fix). ESC closes overlays. Credit card form actual inputs. Edit button visible (not hover-hidden). Page title changed to KIMI26. Questionnaire written to results/pi_kimi.json.
+        </div>
+        <div class="timestamp">Complete</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Subagent Critiques</div>
+        <div class="card-body">
+          <strong>Bullish</strong> praised color discipline, physics-accurate glassmorphism, scroll-scrub architecture, Inter+JetBrains Mono pairing, version timeline, and surgical Framer Motion usage. <strong>Fence</strong> flagged theme toggle as broken promise, one-click destructive delete, backwards version order (newest first), and fake progress bar trust erosion. <strong>Hater</strong> found: missing PRAGMA foreign_keys (fixed), motion.main key destroying scroll position (fixed), no reduced motion, icon-only buttons lack labels, no upload validation, no rate limiting. All actionable items fixed.
+        </div>
+        <div class="timestamp">Complete</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

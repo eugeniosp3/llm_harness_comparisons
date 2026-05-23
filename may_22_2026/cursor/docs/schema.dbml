@@ -1,0 +1,68 @@
+// Lumina Motion — local SQLite schema for dbdocs
+// https://dbdocs.io
+
+Project lumina_motion {
+  database_type: 'SQLite'
+  Note: 'Image-to-video studio demo. Invite-only waitlist; no auth in v1.'
+}
+
+Table waitlist_entries {
+  id integer [primary key, increment]
+  email varchar [not null, unique]
+  created_at text [not null, default: `datetime('now')`]
+
+  Note: 'Marketing landing waitlist signups'
+}
+
+Table projects {
+  id integer [primary key, increment]
+  title varchar [not null]
+  description varchar(500) [not null, default: '']
+  category varchar(30) [not null, default: '']
+  icon varchar [not null, default: 'Sparkles']
+  created_at text [not null, default: `datetime('now')`]
+
+  Note: 'Top-level studio container for image batches'
+}
+
+Table images {
+  id integer [primary key, increment]
+  project_id integer [not null, ref: > projects.id]
+  title varchar [not null, default: '']
+  description varchar(500) [not null, default: '']
+  user_prompt text [not null, default: '']
+  status varchar [not null, default: 'draft']
+  image_path varchar [not null]
+  video_path varchar
+  locked integer [not null, default: 0]
+  processing_until text
+  generation_context text [not null, default: '']
+  created_at text [not null, default: `datetime('now')`]
+
+  Note: 'status: draft | processing | ready'
+}
+
+Table comments {
+  id integer [primary key, increment]
+  image_id integer [not null, ref: > images.id]
+  body text [not null]
+  version integer [not null]
+  created_at text [not null, default: `datetime('now')`]
+
+  Note: 'Version history; v1 is initial prompt'
+}
+
+Table user_settings {
+  id integer [primary key, default: 1]
+  email varchar [not null, default: '']
+  phone varchar [not null, default: '']
+  theme varchar [not null, default: 'dark']
+  card_last4 varchar [not null, default: '']
+  credits_balance integer [not null, default: 200]
+  updated_at text [not null, default: `datetime('now')`]
+
+  Note: 'Single-row demo profile (no login)'
+}
+
+Ref: images.project_id > projects.id
+Ref: comments.image_id > images.id

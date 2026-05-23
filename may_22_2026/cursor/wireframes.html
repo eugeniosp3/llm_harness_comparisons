@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumina Wireframes</title>
+  <style>
+    :root { color-scheme: dark; --bg:#070708; --line:rgba(255,255,255,.14); --accent:#e08a2e; --text:#f4f4f5; --muted:#9ca3af; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width:1100px; margin:0 auto; padding:40px 20px 80px; }
+    h1 { font-size:2rem; margin:0 0 8px; }
+    p.lead { color:var(--muted); line-height:1.6; }
+    section { margin-top:40px; }
+    h2 { color:var(--accent); font-size:.85rem; letter-spacing:.14em; text-transform:uppercase; }
+    .frame { margin-top:16px; border:1px solid var(--line); border-radius:20px; padding:20px; background:rgba(255,255,255,.04); }
+    .row { display:flex; gap:12px; margin-top:12px; }
+    .box { border:1px dashed var(--line); border-radius:12px; padding:16px; flex:1; min-height:64px; font-size:13px; color:var(--muted); }
+    .hero-video { min-height:120px; background:linear-gradient(135deg,#1a2233,#070708); }
+    .glass { background:rgba(255,255,255,.08); backdrop-filter:blur(12px); color:var(--text); }
+    .rail { max-width:140px; flex:none; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Wireframes</h1>
+  <p class="lead">Layout sketches used before implementation. Subagent critiques below informed the final UI.</p>
+
+  <section>
+    <h2>Landing</h2>
+    <div class="frame">
+      <div class="box hero-video">Fixed videomp_.mp4 — scroll-scrub 0–8.75s (muted)</div>
+      <div class="row"><div class="box glass">Glass hero: headline, CTA, value prop</div></div>
+      <div class="row"><div class="box">Style strip: me / shirt / watch</div></div>
+      <div class="row"><div class="box">Features 2×2 grid</div><div class="box">How credits work</div></div>
+      <div class="row"><div class="box">Pricing ×3</div><div class="box">Waitlist form</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Studio shell</h2>
+    <div class="frame row">
+      <div class="box rail">Nav rail<br/>All Projects<br/>Project<br/>Editor</div>
+      <div class="box" style="flex:3">Main canvas — projects grid / upload / editor</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Image editor</h2>
+    <div class="frame">
+      <div class="grid2">
+        <div class="box">Uploaded image (tap → fullscreen)</div>
+        <div class="box">Generated video or placeholder / processing pulse</div>
+      </div>
+      <div class="row">
+        <div class="box">Locked fields + Edit · prompt read-only · Generate</div>
+        <div class="box">Comment versions · HELP · confirm re-render</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Subagent critiques (summary)</h2>
+    <div class="frame">
+      <div class="row">
+        <div class="box"><strong style="color:var(--text)">Bullish</strong><br/>Scroll theatre + glass sell luxury; nested rail clarifies batch workflows.</div>
+        <div class="box"><strong style="color:var(--text)">On the fence</strong><br/>Comments need HELP + confirm; generation must feel honest not fake.</div>
+        <div class="box"><strong style="color:var(--text)">Skeptic</strong><br/>Need real uploads, per-image output, credits, mobile nav — not a static demo MP4 for everything.</div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

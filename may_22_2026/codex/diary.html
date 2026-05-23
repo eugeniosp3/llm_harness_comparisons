@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build Diary</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090a0c;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.14);
+        --text: #f6f3ee;
+        --muted: #a9adb5;
+        --blue: #59c7f2;
+        --orange: #ff9d2e;
+        --line: rgba(255, 255, 255, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 82% 12%, rgba(255, 157, 46, 0.18), transparent 30rem),
+          radial-gradient(circle at 20% 8%, rgba(89, 199, 242, 0.18), transparent 32rem),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 48px 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 4.5rem);
+        line-height: 0.95;
+      }
+
+      h2 {
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--blue);
+      }
+
+      .intro {
+        display: grid;
+        gap: 18px;
+        padding-bottom: 34px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .intro p {
+        max-width: 780px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .lane {
+        min-height: 260px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 14px;
+      }
+
+      .lane h2 {
+        margin-bottom: 12px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 14px;
+        margin-bottom: 12px;
+        backdrop-filter: blur(18px);
+      }
+
+      .card.done {
+        background: linear-gradient(135deg, rgba(89, 199, 242, 0.14), rgba(255, 157, 46, 0.1));
+      }
+
+      .card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .stamp {
+        display: inline-block;
+        margin-top: 10px;
+        color: var(--orange);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      @media (max-width: 820px) {
+        .board {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="intro">
+        <h1>Image-to-Video App Build Diary</h1>
+        <p>
+          A succinct build log for the requested Next.js prototype: landing page, Studio workspace,
+          waitlist persistence, local SQLite schema, dbdocs ERD, and a style system derived from the
+          supplied personal assets.
+        </p>
+      </section>
+
+      <section class="board" aria-label="Build board">
+        <div class="lane">
+          <h2>Requirement Runs</h2>
+          <article class="card done">
+            <h3>Run 1: Creative Read</h3>
+            <p>
+              The product should feel like a cinematic instrument, not a dashboard wearing a hero page.
+              I framed the landing page as a scroll-controlled film wall with one glass command surface,
+              and Studio as a quiet production bay for projects, shots, prompts, and versions.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Run 2: Cynical Read</h3>
+            <p>
+              The biggest risks are scope sprawl, unreadable glass, fake account flows, and an impressive
+              landing page that ignores the required Studio mechanics. I tightened the plan around real
+              form validation, explicit limits, a muted video asset, and simple local persistence only where
+              required.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Run 3: Pragmatic Read</h3>
+            <p>
+              The prototype needs enough functional surface to prove the product without building a real
+              generation backend. I will implement navigable Studio states, upload previews, mock processing,
+              version-history comments, and SQLite waitlist capture through a Next.js route.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Run 4: Creative Read</h3>
+            <p>
+              The style system can combine black camo texture, electric blue accents, and orange instrument
+              details from the supplied shirt, portrait, and watch. Luxury should come from restraint:
+              crisp spacing, dense controls, glass where it earns its place, and motion tied to the product.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Run 5: Final Pragmatic Read</h3>
+            <p>
+              Build a complete local Next.js app, keep auth out, expose all nav, store waitlist entries in
+              SQLite, document schema in DBML, and use the source assets directly. The first implementation
+              should be coherent, testable, and shippable as a prototype rather than a collection of static
+              mockups.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+        </div>
+
+        <div class="lane">
+          <h2>Wireframe Plan</h2>
+          <article class="card done">
+            <h3>Landing</h3>
+            <p>
+              Full-bleed portrait video fixed behind the page, scrubbed from 0 to 8.75 seconds by scroll
+              position. A single glass panel carries product copy, pricing credits, and the waitlist form,
+              with the next section always peeking into view.
+            </p>
+            <span class="stamp">Drafted</span>
+          </article>
+          <article class="card done">
+            <h3>Studio Shell</h3>
+            <p>
+              Persistent left navigation contains All Projects, selected project context, image editor, and
+              Settings link. Main work area changes between project grid, project detail, image editor, and
+              comments/version history without requiring login.
+            </p>
+            <span class="stamp">Drafted</span>
+          </article>
+          <article class="card done">
+            <h3>Image Editor</h3>
+            <p>
+              Image and generated video sit side by side with full-screen inspection modals. Prompt entry is
+              protected by an internal optimized system prompt, while user comments become confirmed redo
+              requests and version-history entries.
+            </p>
+            <span class="stamp">Drafted</span>
+          </article>
+        </div>
+
+        <div class="lane">
+          <h2>Execution</h2>
+          <article class="card done">
+            <h3>Prompt and Asset Review</h3>
+            <p>
+              I read the prompt, inspected supplied media, confirmed the MP4 is a 10 second portrait H.264
+              file with an audio stream, and identified the 0 to 8.75 second usable range. The visual
+              language will use charcoal, black texture, orange, and blue.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card">
+            <h3>Subagent Critique</h3>
+            <p>
+              The bullish critique reinforced preserving the scroll-scrubbed landing, the single glass
+              conversion panel, compact icon controls, and explicit credit costs. The balanced and hostile
+              critiques forced clearer demo-state boundaries, mobile/reduced-motion video fallback, contrast
+              protection, server-side prompt policy, redo confirmation, and concrete version metadata.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Implementation</h3>
+            <p>
+              I built the Next.js app with Tailwind, copied the media assets into public, removed audio from
+              the served MP4 without trimming it, and implemented the landing, waitlist, Studio, settings,
+              revision flow, and SQLite API route. The DBML ERD, env files, ignore rules, and production build
+              verification are in place.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Local Verification</h3>
+            <p>
+              The production build completed successfully, the dev server is running on port 3001 because
+              port 3000 was already occupied, and the homepage returns HTTP 200 after a clean dev restart.
+              A waitlist POST returned OK, inserted a test entry into SQLite, and the synthetic test row was
+              removed afterward so the database is clean for real local submissions.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Self-Review Fixes</h3>
+            <p>
+              I corrected requirement gaps found in review: upload type and size are now validated, generation
+              requests pass through a server-only policy route, and the landing hero includes a visible bottom
+              rail previewing the next content. The ERD now includes generation jobs so the mock API boundary
+              has a documented future persistence model; lint, build, homepage, waitlist, generation route,
+              and no-audio media checks all pass after the review.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+          <article class="card done">
+            <h3>Requirement Gap Closure</h3>
+            <p>
+              After comparing the app back to the original resource prompt, I moved Studio from browser-only
+              state into local SQLite-backed APIs for projects, images, metadata edits, generation versions,
+              completion status, generation jobs, and settings. Live API checks verified persisted Studio
+              seed data, create/delete flows, generation version creation, completion, and settings updates.
+            </p>
+            <span class="stamp">Complete</span>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

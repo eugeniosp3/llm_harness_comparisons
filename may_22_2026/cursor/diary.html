@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build Diary · Cursor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070708;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --text: #f4f4f5;
+      --muted: #9ca3af;
+      --accent: #e08a2e;
+      --blue: #3d4f6f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% -10%, #1a2233 0%, var(--bg) 45%);
+      color: var(--text);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 48px 22px 80px; }
+    h1 { margin: 0 0 10px; letter-spacing: -.05em; font-size: clamp(34px, 6vw, 68px); }
+    p.lead { color: var(--muted); max-width: 780px; line-height: 1.65; margin: 0 0 28px; }
+    .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    section {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      min-height: 260px;
+    }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 0 0 14px; }
+    article { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+    article:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    article p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Image-to-Video Build Diary</h1>
+  <p class="lead">Five requirement passes before implementation. Each card is a high-level title plus three sentences capturing what I understood, challenged, or decided.</p>
+  <div class="board">
+    <section>
+      <h2>Run 1 · Creative</h2>
+      <article>
+        <span class="tag">Vision</span>
+        <h3>Cinematic scroll theatre</h3>
+        <p>The product is not “upload a file” — it is a luxury motion studio where a still image breathes into ambient video for backgrounds and content calendars. The landing page should feel like an Apple keynote wall: full-bleed scrubbed video, muted, clamped to 8.75s, with glass panels floating above like iOS 26 material.</p>
+        <p>Style pulls from the three reference photos: charcoal performance fabric, cool midnight slate, and warm chronograph orange as the only loud accent. Studio navigation should read like F1 telemetry — sparse labels, strong hierarchy, no clutter.</p>
+        <p>Wireframe: sticky glass nav → scroll-scrub hero → pricing credits → waitlist. Studio rail: All Projects → Project gallery → Image editor split view → comment timeline as version rail on the right.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Run 2 · Cynical</h2>
+      <article>
+        <span class="tag">Risk audit</span>
+        <h3>What will break or balloon</h3>
+        <p>Real Gemini video generation, Stripe billing, and auth are traps — building them “for real” will fail the benchmark and miss the UX goal. The demo must persist waitlist/projects/comments in SQLite while faking generation with honest processing states and the bundled sample video.</p>
+        <p>Scroll-scrub video fails if we call play() or rely on autoplay; map scroll position to currentTime on a paused muted element. Nested studio routes confuse users without breadcrumbs and a persistent left rail showing depth.</p>
+        <p>Comment-as-reprompt is destructive — every resubmit must confirm, HELP must explain version history, and the initial system prompt must stay locked so users cannot jailbreak into unrelated generation tasks.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Run 3 · Based pragmatic</h2>
+      <article>
+        <span class="tag">Build boundary</span>
+        <h3>Shippable slice</h3>
+        <p>Next.js App Router + TypeScript + Tailwind + better-sqlite3 in this repo root. API routes for waitlist, projects, images, comments, settings. Assets served from public/resources including videomp_.mp4 and style references.</p>
+        <p>Schema: waitlist_entries, projects (title, description ≤500, category ≤30, icon), images (title, description, user_prompt, status, video_path), comments (version chain per image). DBML file for dbdocs ERD. .env.example + .gitignore for secrets and sqlite db.</p>
+        <p>No login gate — nav always visible. Settings forms are local/demo. Generation endpoint sets processing, then completes with sample output after delay. Title/description editable post-submit via Edit; prompt changes only through confirmed comments.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Run 4 · Creative</h2>
+      <article>
+        <span class="tag">Design system</span>
+        <h3>Material & motion language</h3>
+        <p>Tokens: obsidian base #070708, slate glass rgba(255,255,255,.08), hairline borders, 20px radii, SF-like tracking. Orange #e08a2e for credits, CTAs, and processing pulse; cool #3d4f6f for secondary chrome echoing the portrait background.</p>
+        <p>Twenty preset Lucide icons for project categories: Film, Camera, ShoppingBag, Home, Plane, Music, Dumbbell, Utensils, Gamepad2, BookOpen, Heart, Briefcase, Palette, Megaphone, Sparkles, Globe, Car, Leaf, Code, Users.</p>
+        <p>Image/video panels expand to fullscreen overlays on tap. Processing shimmer on the video placeholder. Pricing as credit tiers: Starter 50 / Creator 200 / Studio 500 credits with per-render metered copy.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Run 5 · Based pragmatic</h2>
+      <article>
+        <span class="tag">Final plan</span>
+        <h3>Implementation checklist</h3>
+        <p>Build now: scaffold Next app, lib/db + migrations, shared layout with glass nav, landing scroll-scrub component, studio nested routes, image editor with locked fields + comment versions, settings page, waitlist POST, diary maintained here.</p>
+        <p>System prompt constant guards image-to-cinematic-loop video use case; user prompt steers motion mood only. First comment auto-seeds from initial prompt on generate. Each later comment confirms, increments version, retriggers mock processing.</p>
+        <p>Acceptance: landing scrub 0–8.75s reversible on scroll; glass marketing + pricing + waitlist; studio CRUD flows; HELP modal; theme toggle in settings; all nav links work without login. Run build to verify.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Wireframes</h2>
+      <article>
+        <span class="tag">Layout</span>
+        <h3>Page map</h3>
+        <p>Landing: fixed scrubbed video → glass hero → style strip (3 photos) → pricing grid → waitlist. Studio shell: left rail (All Projects / Project / Image) + main canvas. Project page: image grid + upload form. Editor: split media, details panel, comment/version rail.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Subagent critiques</h2>
+      <article>
+        <span class="tag">Bullish</span>
+        <h3>Loves the direction</h3>
+        <p>Scroll-scrub hero is the differentiator — lean into glass overlays and keep studio sparse. Nested rail makes batch workflows obvious for social calendars.</p>
+      </article>
+      <article>
+        <span class="tag">On the fence</span>
+        <h3>Cautious</h3>
+        <p>Comment-as-version is powerful but easy to misuse; HELP modal and confirm dialogs are essential. Worried upload + mock gen could feel fake without honest processing states.</p>
+      </article>
+      <article>
+        <span class="tag">Skeptic</span>
+        <h3>Pushes back</h3>
+        <p>Without real uploads and durable generation jobs this is a marketing shell. setTimeout in API routes will flake; hero scrub spanning entire page will feel broken. Style photos must appear in UI, not just color tokens.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Remediation pass</h2>
+      <article>
+        <span class="tag">Fixed</span>
+        <h3>Review issues closed</h3>
+        <p>Added real multipart upload to /api/upload with JPEG/PNG/WebP validation. Generation uses processing_until timestamps checked on read — no setTimeout. Comment context aggregated into generation_context with full version chain.</p>
+        <p>Studio left rail, hero-only scrub (180vh), prefers-reduced-motion fallback, StyleBrandStrip from me/shirt/watch, server components for initial data, lint clean. Description required on generate and image create. env.example at repo root.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Gap closure</h2>
+      <article>
+        <span class="tag">Spec alignment</span>
+        <h3>Requirements tightened</h3>
+        <p>Per-upload video now rendered via ffmpeg Ken Burns from the user's still (fallback to sample). Credits metered at 5/render with balance in nav, editor, and settings top-up.</p>
+        <p>Locked starter set shows title, description, and prompt read-only; Edit unlocks title/description only. Confirm modal for re-renders. Mobile studio pills + wireframes.html artifact.</p>
+        <p>Marketing expanded: features grid, how credits work, richer pricing. Style weave texture on glass app-wide from shirt.png reference.</p>
+      </article>
+    </section>
+  </div>
+</main>
+</body>
+</html>

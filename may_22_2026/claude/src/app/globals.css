@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Type + base ---------- */
+:root {
+  --font-display: "SF Pro Display", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "SF Pro Text", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* Surface tokens — see Run 4 / Pragmatic palette */
+  --ink: #0A0B0D;
+  --graphite: #15181C;
+  --steel: #2A2E34;
+  --bone: #ECE7DD;
+  --ember: #FF7A1A;
+  --ice: #7CE7FF;
+}
+
+html, body {
+  background-color: var(--ink);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.light, html.light body {
+  background-color: #F4F1EB;
+  color: #14161A;
+}
+
+/* Selection styling */
+::selection { background: rgba(255,122,26,.35); color: var(--bone); }
+html.light ::selection { background: rgba(255,122,26,.35); color: #14161A; }
+
+/* Scrollbar — subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 8px; }
+html.light ::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); }
+
+/* ---------- Glass primitives ---------- */
+.glass {
+  background: rgba(20, 22, 26, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+html.light .glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 20px 40px -20px rgba(0, 0, 0, 0.18);
+}
+
+.glass-thin {
+  background: rgba(20, 22, 26, 0.32);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+html.light .glass-thin {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-thick {
+  background: rgba(15, 17, 20, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 40px 80px -24px rgba(0, 0, 0, 0.7);
+}
+html.light .glass-thick {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 30px 60px -24px rgba(0, 0, 0, 0.22);
+}
+
+/* Apple-style hairline highlight at the top edge of a glass panel */
+.glass-hairline { position: relative; }
+.glass-hairline::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  pointer-events: none;
+}
+html.light .glass-hairline::before {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px;
+  font: 500 13px/1 var(--font-sans);
+  letter-spacing: .005em;
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  color: var(--bone);
+  cursor: pointer;
+}
+.btn:hover { background: rgba(255,255,255,.07); }
+.btn:active { transform: translateY(0.5px) scale(0.995); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(255,122,26,.45); }
+
+.btn-primary {
+  background: linear-gradient(180deg, #ff8a30, #f56a05);
+  color: #1a0d04;
+  border-color: rgba(255,255,255,.18);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 30px -10px rgba(255,122,26,.55);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-ghost { background: transparent; }
+
+html.light .btn { background: rgba(0,0,0,.04); color: #14161A; border-color: rgba(0,0,0,.08); }
+html.light .btn:hover { background: rgba(0,0,0,.07); }
+
+/* ---------- Inputs ---------- */
+.field {
+  width: 100%;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--bone);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: 400 13.5px/1.4 var(--font-sans);
+  transition: border-color .15s ease, background .2s ease, box-shadow .2s ease;
+}
+.field::placeholder { color: rgba(236,231,221,.4); }
+.field:focus { outline: none; border-color: rgba(255,122,26,.5); box-shadow: 0 0 0 3px rgba(255,122,26,.18); }
+html.light .field { background: rgba(255,255,255,.7); color: #14161A; border-color: rgba(0,0,0,.08); }
+html.light .field::placeholder { color: rgba(20,22,26,.4); }
+
+/* ---------- Timecode / mono accent ---------- */
+.timecode {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(236,231,221,.55);
+}
+html.light .timecode { color: rgba(20,22,26,.55); }
+
+/* ---------- Camo texture (subtle hoodie nod) — used very sparingly ---------- */
+.bg-camo {
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.04) 0 16%, transparent 17%),
+    radial-gradient(ellipse at 70% 60%, rgba(255,255,255,.03) 0 22%, transparent 23%),
+    radial-gradient(ellipse at 40% 80%, rgba(255,255,255,.025) 0 18%, transparent 19%);
+  background-size: 320px 320px, 280px 280px, 360px 360px;
+  background-blend-mode: overlay;
+}
+
+/* ---------- Processing shimmer ---------- */
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255,255,255,0) 30%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* ---------- Focus ring utility ---------- */
+.ring-ember:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(255,122,26,.5); }
+
+/* ---------- Page transitions (subtle) ---------- */
+.fade-in { animation: fade 320ms ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Modal scrim — translucent ink so backdrop-filter has
+   content to refract. Flat black + blur produces flat black. ---------- */
+.scrim {
+  background: rgba(10, 11, 13, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+html.light .scrim {
+  background: rgba(244, 241, 235, 0.55);
+}
+
+/* ---------- Reduced motion — respect the user's OS preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shimmer { background-image: none; }
+}

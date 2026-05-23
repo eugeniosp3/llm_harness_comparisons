@@ -1,0 +1,9 @@
+.env
+.env.local
+.env.*.local
+node_modules
+.next
+out
+data/*.sqlite
+data/*.sqlite-*
+.DS_Store

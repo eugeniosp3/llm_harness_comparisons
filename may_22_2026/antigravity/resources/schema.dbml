@@ -1,0 +1,49 @@
+// DBML Schema Definition for Image-to-Video Luxury Studio
+// Can be visualized or generated via dbdocs.io
+
+Table waitlist {
+  id integer [primary key, increment]
+  email varchar [unique, not null]
+  name varchar [not null]
+  joinedAt datetime [default: `now()`]
+}
+
+Table projects {
+  id integer [primary key, increment]
+  title varchar [not null]
+  description text
+  category varchar(30) [not null]
+  iconName varchar [not null]
+  createdAt datetime [default: `now()`]
+}
+
+Table images {
+  id integer [primary key, increment]
+  projectId integer [not null, ref: > projects.id]
+  title varchar [not null]
+  description text
+  prompt text
+  optimizedPrompt text
+  sourceImageUrl varchar [not null]
+  videoUrl varchar
+  status varchar [default: 'PENDING', note: 'Values: PENDING, PROCESSING, COMPLETED, FAILED']
+  createdAt datetime [default: `now()`]
+}
+
+Table comments {
+  id integer [primary key, increment]
+  imageId integer [not null, ref: > images.id]
+  content text [not null]
+  versionNumber integer [not null]
+  createdAt datetime [default: `now()`]
+}
+
+Table settings {
+  id integer [primary key, increment]
+  darkMode integer [default: 1]
+  email varchar [not null]
+  contactName varchar [not null]
+  cardBrand varchar [default: 'Visa']
+  cardLast4 varchar(4) [default: '4242']
+  credits integer [default: 100]
+}

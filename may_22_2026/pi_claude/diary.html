@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Build Diary — Image→Video Studio</title>
+  <style>
+    :root{
+      --bg:#0a0a0b;
+      --panel:#111114;
+      --panel-2:#16161a;
+      --line:#26262c;
+      --ink:#e9e9ec;
+      --ink-dim:#9a9aa3;
+      --accent:#ff6a1a;     /* watch band orange */
+      --accent-2:#5ee3d3;   /* river/dial teal */
+      --warn:#f1c40f;
+      --bad:#ff5b6b;
+      --ok:#7ee787;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif}
+    header{
+      position:sticky;top:0;z-index:5;
+      background:rgba(10,10,11,.7);
+      backdrop-filter:blur(14px) saturate(140%);
+      -webkit-backdrop-filter:blur(14px) saturate(140%);
+      border-bottom:1px solid var(--line);
+      padding:18px 28px;
+    }
+    h1{font:600 22px/1.2 "SF Pro Display","Inter",system-ui;margin:0;letter-spacing:-0.01em}
+    .sub{color:var(--ink-dim);font-size:13px;margin-top:4px}
+    main{padding:28px;max-width:1280px;margin:0 auto}
+    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    @media (max-width:1100px){.board{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.board{grid-template-columns:1fr}}
+    .col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:200px}
+    .col h2{font:600 13px/1 "SF Pro Display","Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin:4px 4px 12px}
+    .card{
+      background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+      padding:12px 12px 10px;margin-bottom:10px;
+    }
+    .card h3{font:600 14px/1.25 "SF Pro Display","Inter";margin:0 0 4px;letter-spacing:-0.005em}
+    .card p{margin:0;color:var(--ink-dim);font-size:13px}
+    .tag{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--ink-dim);margin-right:6px}
+    .t-creative{color:var(--accent-2);border-color:rgba(94,227,211,.35)}
+    .t-cynical{color:var(--bad);border-color:rgba(255,91,107,.35)}
+    .t-pragma{color:var(--accent);border-color:rgba(255,106,26,.4)}
+    .t-impl{color:var(--ok);border-color:rgba(126,231,135,.35)}
+    section.run{margin:36px 0;border-top:1px dashed var(--line);padding-top:24px}
+    section.run h2.title{font:600 16px/1.2 "SF Pro Display","Inter";letter-spacing:-0.005em;margin:0 0 12px}
+    .swatches{display:flex;gap:8px;margin:8px 0 0}
+    .sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+    code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;background:#0d0d10;padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+    .legend span{font-size:12px;color:var(--ink-dim)}
+    .pill{display:inline-flex;align-items:center;gap:6px}
+    .dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Build Diary — Image → Video Studio</h1>
+    <div class="sub">Kanban-ish log. Five analysis passes (creative · cynical · pragmatic · creative · pragmatic-implementation), then the build cards.</div>
+    <div class="legend">
+      <span class="pill"><i class="dot" style="background:var(--accent-2)"></i>creative</span>
+      <span class="pill"><i class="dot" style="background:var(--bad)"></i>cynical</span>
+      <span class="pill"><i class="dot" style="background:var(--accent)"></i>pragmatic</span>
+      <span class="pill"><i class="dot" style="background:var(--ok)"></i>implementation</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ RUN 1 — CREATIVE ============ -->
+    <section class="run" id="run-1">
+      <h2 class="title"><span class="tag t-creative">Run 1 · Creative</span> Dream the thing first.</h2>
+      <div class="board">
+        <div class="col">
+          <h2>Read</h2>
+          <div class="card">
+            <h3>Core concept</h3>
+            <p>Image → animated background loops. Mood: a private atelier. Apple Liquid Glass + Mercedes interior + F1 pit-wall telemetry. Monochrome canvas, two accent pops.</p>
+          </div>
+          <div class="card">
+            <h3>Style DNA from /resources</h3>
+            <p>Watch (Garmin Fenix, titanium + tangerine band, dark dial w/ cyan), camo shirt (organic dapples), portrait (warm-cool contrast). The video itself is monochrome ink w/ a single red signal and turquoise water — that IS the palette.</p>
+            <div class="swatches">
+              <div class="sw" style="background:#0a0a0b"></div>
+              <div class="sw" style="background:#1a1a1f"></div>
+              <div class="sw" style="background:#e9e9ec"></div>
+              <div class="sw" style="background:#ff6a1a"></div>
+              <div class="sw" style="background:#5ee3d3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <h2>Ideas</h2>
+          <div class="card"><h3>Scroll = scrub</h3><p>Hero video locked to scroll position. Smooth requestAnimationFrame easing. 0–8.75s only. Reverse on scroll up. No audio, ever.</p></div>
+          <div class="card"><h3>Liquid-glass HUD</h3><p>Frosted card centered, edges hairline white at 8% opacity, inner highlight gradient like iOS 26 Liquid Glass. Text always ≥AA on whatever frame is showing.</p></div>
+          <div class="card"><h3>Telemetry chrome</h3><p>Small monospaced data ticks (frame:, t=, fps) ghosting in corners. F1 pit-wall vibe. Optional, can be toggled off.</p></div>
+          <div class="card"><h3>Studio as cockpit</h3><p>Left nav rail w/ icon glyphs, project list as machined "chips", image editor as a split cockpit: left = source plate, right = generated loop, conversation under it as a version timeline (not a chat blob).</p></div>
+        </div>
+        <div class="col">
+          <h2>Differentiators</h2>
+          <div class="card"><h3>Version-as-timeline</h3><p>Each comment is a node on a horizontal ribbon under the video, scrubbable. Click a node = video swaps. Feels like Final Cut, not Slack.</p></div>
+          <div class="card"><h3>Icon set with taste</h3><p>20 icons picked for content categories — broadcast, palette, lens, sparkles, prism, etc. — drawn from lucide for consistency; subtle, no emoji.</p></div>
+          <div class="card"><h3>Pricing as a meter</h3><p>Credit gauge styled like the watch face — arc fills with orange as credits drain, teal when topped up.</p></div>
+        </div>
+        <div class="col">
+          <h2>Risks / questions</h2>
+          <div class="card"><h3>Scroll-scrub on mobile</h3><p>iOS Safari is picky with inline video + scrubbing. Needs <code>playsInline</code>, <code>muted</code>, MP4 H.264. Plan a CSS fallback (sticky poster).</p></div>
+          <div class="card"><h3>Scope creep</h3><p>"Dream" plan is huge. Must constrain in Run 2/3.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RUN 2 — CYNICAL ============ -->
+    <section class="run" id="run-2">
+      <h2 class="title"><span class="tag t-cynical">Run 2 · Cynical</span> What will actually break, what is fluff.</h2>
+      <div class="board">
+        <div class="col">
+          <h2>Smells</h2>
+          <div class="card"><h3>"Invite-only" w/ no auth</h3><p>Prompt says no login but every sub-page (Studio, Settings, Projects) implies a user. Solution: single local "guest" session in sqlite. Don't pretend there's auth.</p></div>
+          <div class="card"><h3>Re-generate on every comment</h3><p>No real video model wired here. Must fake the pipeline convincingly w/ a queued job + a deterministic placeholder (re-encode the source mp4 w/ filter, or just shimmer the placeholder). Don't lie about AI.</p></div>
+          <div class="card"><h3>"Scroll-scrub" demos are everywhere and most are jank</h3><p>Naïve <code>video.currentTime = x</code> on scroll stutters. Need a tiny rAF loop interpolating + a pre-decoded keyframe-dense MP4. Even then mobile may degrade — accept and fall back.</p></div>
+        </div>
+        <div class="col">
+          <h2>Cuts</h2>
+          <div class="card"><h3>No live preview of generation</h3><p>Just a status: queued → processing → done. Polling, not websockets. Anything more is theatre.</p></div>
+          <div class="card"><h3>No Stripe</h3><p>Pricing page is marketing. Don't wire a real card. Settings "credit card" is a fake form that stores last4 in sqlite. Says (DEMO) on the screen.</p></div>
+          <div class="card"><h3>No real prompt model</h3><p>The "optimized system prompt" lives as a constant in the repo. The submit just enqueues a job that copies a watermark over the source image into a short looping mp4 via ffmpeg — or, if ffmpeg missing, returns the source as a video.</p></div>
+        </div>
+        <div class="col">
+          <h2>Traps</h2>
+          <div class="card"><h3>Light/dark theme</h3><p>Brand is dark-luxe. Light mode will look generic if rushed. Ship dark default, light is functional but secondary; don't waste 4 hours polishing it.</p></div>
+          <div class="card"><h3>"Glassmorphism on a video"</h3><p>Backdrop-filter over a playing video tanks perf on Intel macs. Mitigation: blur a poster image behind glass during scroll, only un-blur the video when stationary.</p></div>
+          <div class="card"><h3>Comments = version history</h3><p>If we let users spam comments, queue + costs explode. Add an explicit "Send & regenerate" confirm modal (matches prompt). One-in-flight at a time per image.</p></div>
+        </div>
+        <div class="col">
+          <h2>Non-negotiables to keep</h2>
+          <div class="card"><h3>Waitlist actually writes sqlite</h3><p>This is the only "real" backend behavior. Test it.</p></div>
+          <div class="card"><h3>ERD doc</h3><p>dbdocs.io DBML file shipped at <code>/db/schema.dbml</code> + a rendered <code>ERD.md</code>. Don't skip.</p></div>
+          <div class="card"><h3>.env, .gitignore</h3><p>Cover sqlite file, .env, node_modules, .next. Do not commit secrets even though there are none yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RUN 3 — PRAGMATIC ============ -->
+    <section class="run" id="run-3">
+      <h2 class="title"><span class="tag t-pragma">Run 3 · Pragmatic</span> Scope the build that ships in one sitting.</h2>
+      <div class="board">
+        <div class="col">
+          <h2>Stack</h2>
+          <div class="card"><h3>Next.js 14 App Router</h3><p>TypeScript, server components where free, client components for the scroll-scrub + studio interactions. Tailwind v3 (stable on Node 18+).</p></div>
+          <div class="card"><h3>SQLite via better-sqlite3</h3><p>One file at <code>data/app.db</code>. Migrations done with a single bootstrap script that runs on first server start. No ORM — handwritten queries are faster and clearer for this scope.</p></div>
+          <div class="card"><h3>Storage</h3><p>Uploaded images + generated "videos" live under <code>public/uploads/{projectId}/{imageId}/…</code>. Filesystem is fine for demo.</p></div>
+        </div>
+        <div class="col">
+          <h2>Data model</h2>
+          <div class="card"><h3>Tables</h3><p><code>waitlist</code>, <code>projects</code>, <code>images</code>, <code>comments</code> (version history), <code>jobs</code> (queued/processing/done/failed), <code>settings</code> (theme, email, fake last4, credits).</p></div>
+          <div class="card"><h3>Single guest user</h3><p>Hardcoded <code>user_id='guest'</code>. Settings row keyed by it. Skip auth completely.</p></div>
+          <div class="card"><h3>ERD</h3><p>Ship <code>/db/schema.dbml</code> for dbdocs + <code>/db/ERD.md</code> mermaid for offline view.</p></div>
+        </div>
+        <div class="col">
+          <h2>Routes</h2>
+          <div class="card"><h3>Marketing</h3><p><code>/</code> — scroll-scrub hero, glass card with copy, pricing tiers, waitlist form (POST <code>/api/waitlist</code>).</p></div>
+          <div class="card"><h3>Studio</h3><p><code>/studio</code> (projects grid + new), <code>/studio/[projectId]</code> (images grid + new), <code>/studio/[projectId]/[imageId]</code> (editor: image, video placeholder, prompt, comments).</p></div>
+          <div class="card"><h3>Settings + APIs</h3><p><code>/settings</code> form. APIs under <code>/api/*</code>: waitlist, projects, images, comments, jobs, settings.</p></div>
+        </div>
+        <div class="col">
+          <h2>Generation fake</h2>
+          <div class="card"><h3>Pipeline</h3><p>POST comment → create job (status=queued) → background tick (<code>setInterval</code> in server module) flips to processing → ~5–8s later flips to done and writes a <code>.mp4</code> path (we ship a stock 4s loop derived from the source mp4) → UI polls every 1.5s.</p></div>
+          <div class="card"><h3>System prompt</h3><p>Stored in <code>lib/system-prompt.ts</code>. Read-only constant. Editor mixes user prompt + system prompt server-side for storage, returns the merged prompt for transparency but does not run a model.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RUN 4 — CREATIVE (refined) ============ -->
+    <section class="run" id="run-4">
+      <h2 class="title"><span class="tag t-creative">Run 4 · Creative (refined)</span> Where the soul lives.</h2>
+      <div class="board">
+        <div class="col">
+          <h2>Brand</h2>
+          <div class="card"><h3>Name: "Ferrotype"</h3><p>Old photographic process word; one-word, hard consonants, feels machined. Tagline: <em>"A still, made motion."</em></p></div>
+          <div class="card"><h3>Typography</h3><p>Display: Fraunces (variable serif w/ soft optical sizes — editorial, slightly italian). Body: Inter. Mono: JetBrains Mono for telemetry ticks.</p></div>
+          <div class="card"><h3>Palette</h3><p>Onyx <code>#0a0a0b</code> / Graphite <code>#16161a</code> / Bone <code>#e9e9ec</code> + Tangerine <code>#ff6a1a</code> + Cyan <code>#5ee3d3</code>. Accents used at <5% coverage.</p></div>
+        </div>
+        <div class="col">
+          <h2>Glass HUD spec</h2>
+          <div class="card"><h3>Layer recipe</h3><p>1) backdrop-filter blur(22px) saturate(140%). 2) Background: <code>rgba(255,255,255,.04)</code>. 3) Border: 1px solid <code>rgba(255,255,255,.10)</code>. 4) Inner highlight: linear-gradient top white-2% → transparent. 5) Drop shadow: 0 30px 60px rgba(0,0,0,.45).</p></div>
+          <div class="card"><h3>Behavior</h3><p>Glass card slightly drifts as user scrolls (parallax 6px), corners get a hairline shimmer on hover.</p></div>
+        </div>
+        <div class="col">
+          <h2>Micro-moments</h2>
+          <div class="card"><h3>Loading shimmer</h3><p>Generated video placeholder pulses with a diagonal cyan→tangerine sweep at 2s period. Subtle frame-count ticker in the corner.</p></div>
+          <div class="card"><h3>Confirm-regenerate</h3><p>Modal styled as a pit-lane decision board: "Send & regenerate? This will queue a new version. Comments are version history."</p></div>
+          <div class="card"><h3>Empty states</h3><p>Always one line of editorial copy + a single CTA. Never a stock illustration.</p></div>
+        </div>
+        <div class="col">
+          <h2>Icon set (20)</h2>
+          <div class="card"><h3>Categories</h3><p>spark, lens, palette, broadcast, prism, compass, atom, layers, signal, beaker, leaf, flame, ribbon, mountain, wave, key, anchor, orbit, scissor, archive. All lucide-react glyphs at 1.5px stroke. Picker is a 4×5 grid.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RUN 5 — PRAGMATIC IMPLEMENTATION ============ -->
+    <section class="run" id="run-5">
+      <h2 class="title"><span class="tag t-impl">Run 5 · Implementation Plan</span> Now build, in order.</h2>
+      <div class="board">
+        <div class="col">
+          <h2>Backlog → Doing → Done</h2>
+          <div class="card"><h3>1 · Scaffold</h3><p>Next.js TS app, Tailwind, fonts, base layout w/ glass tokens, dark default, light optional via <code>data-theme</code>.</p></div>
+          <div class="card"><h3>2 · SQLite + ERD</h3><p>better-sqlite3, bootstrap migrations, DBML + ERD.md.</p></div>
+          <div class="card"><h3>3 · Wireframes critique</h3><p>Run 3 subagents (bull/fence/skeptic) over the wireframes doc.</p></div>
+          <div class="card"><h3>4 · Marketing page</h3><p>Scroll-scrub hero + glass card + pricing + waitlist form.</p></div>
+          <div class="card"><h3>5 · Studio shell</h3><p>Nav rail + breadcrumbs + theme + settings drawer.</p></div>
+          <div class="card"><h3>6 · Projects CRUD</h3><p>Grid, new modal w/ icon picker + category + desc, delete.</p></div>
+          <div class="card"><h3>7 · Images CRUD</h3><p>Per-project grid, upload, delete, edit title/desc.</p></div>
+          <div class="card"><h3>8 · Editor</h3><p>Source/video split, fullscreen tap, comments-as-versions, regenerate confirm, help modal, fake job pipeline, loading shimmer.</p></div>
+          <div class="card"><h3>9 · Settings</h3><p>Fake card, theme toggle, email/contact, "log out" stub.</p></div>
+          <div class="card"><h3>10 · Polish</h3><p>Telemetry ticks, empty states, accessibility, README.</p></div>
+        </div>
+        <div class="col">
+          <h2>Cut from scope</h2>
+          <div class="card"><h3>Real auth, Stripe, websockets, model calls</h3><p>Stub everything. Visible "(DEMO)" labels where appropriate so reviewers don't think we're lying.</p></div>
+          <div class="card"><h3>Multi-user collab</h3><p>Single guest only.</p></div>
+        </div>
+        <div class="col">
+          <h2>Test plan</h2>
+          <div class="card"><h3>Waitlist write</h3><p>POST then read row back.</p></div>
+          <div class="card"><h3>Project + image + comment flow</h3><p>End-to-end click through dev server.</p></div>
+          <div class="card"><h3>Scroll-scrub</h3><p>Manual; check reverse + 0→8.75s clamp.</p></div>
+        </div>
+        <div class="col">
+          <h2>Open questions parked</h2>
+          <div class="card"><h3>Will the "scroll = scrub" need a frame-extracted PNG sequence?</h3><p>Try video first; if jank on Safari, fall back to a 30-frame PNG sequence pre-rendered with ffmpeg.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE BUILD KANBAN ============ -->
+    <section class="run" id="kanban">
+      <h2 class="title"><span class="tag t-impl">Live Build Kanban</span> Updates as cards close.</h2>
+      <div class="board">
+        <div class="col"><h2>Backlog</h2>
+          <div class="card"><h3>Real model wiring</h3><p>Swap <code>lib/worker.ts</code> for a queue + image→video service. Out of scope for this demo.</p></div>
+          <div class="card"><h3>Auth + multi-user</h3><p>Single-guest only by design here. Add auth when invites go out.</p></div>
+          <div class="card"><h3>Light theme audit</h3><p>Functional, not pixel-perfect. Pass once after launch.</p></div>
+        </div>
+        <div class="col"><h2>Doing</h2>
+          <div class="card"><h3>— idle —</h3><p>Build complete for this sitting. Next sitting: model wiring or auth.</p></div>
+        </div>
+        <div class="col"><h2>Done</h2>
+          <div class="card"><h3>Read prompt + assets</h3><p>Parsed <code>resources/prompt.md</code> end-to-end and inventoried every numbered requirement against a checklist. Studied the three style photos (portrait, camo shirt, Garmin Fenix watch) and sampled six frames of the hero video to lock the brand palette. Result: onyx + graphite + bone with tangerine and cyan accents pulled directly from the dial and watch band.</p></div>
+          <div class="card"><h3>Five-pass analysis</h3><p>Wrote five separate planning passes in the diary: creative dream, cynical teardown, pragmatic scoping, second creative refinement, then final pragmatic implementation. Each pass left explicit notes for the next so the build had a clear chain of reasoning. The final pass became the ordered backlog that drove all subsequent work.</p></div>
+          <div class="card"><h3>Wireframe + subagent critique</h3><p>Authored low-fi wireframes at <code>app/wireframes.md</code> covering marketing, Studio, projects, editor and settings before writing any code. Ran three subagents in parallel against that doc — a bull, a fence-sitter and a skeptic — saved at <code>app/{bull,fence,skeptic}.md</code>. Reconciled their feedback into concrete deltas: kept scroll-scrub and version history, added BETA ribbon, file-size hints, ESC-to-close and a visible system-prompt disclosure.</p></div>
+          <div class="card"><h3>Scaffold Next.js app</h3><p>Hand-rolled the Next 14 App Router project with TypeScript, Tailwind v3, better-sqlite3 and lucide-react. Loaded Fraunces (display), Inter (body) and JetBrains Mono (telemetry) and built a token layer for liquid-glass surfaces (<code>.glass</code>, <code>.glass-strong</code>) plus sheen and shimmer-loop animations. Configured <code>next.config.mjs</code> to keep <code>better-sqlite3</code> external so server routes can read the DB.</p></div>
+          <div class="card"><h3>SQLite schema + ERD</h3><p>Designed six tables — waitlist, settings, projects, images, comments, jobs — with foreign keys and indices, owned by a single guest user. Wrote migrations that run on first boot and a separate one-shot <code>scripts/init-db.mjs</code> so the DB is reproducible. Shipped a DBML source at <code>db/schema.dbml</code> for dbdocs.io and a mermaid mirror at <code>db/ERD.md</code> for offline viewing.</p></div>
+          <div class="card"><h3>Marketing landing page</h3><p>Built the scroll-scrub hero on the supplied <code>videomp_.mp4</code>, clamped 0:00–0:08.75 with rAF-eased target interpolation and reverse-on-scroll-up, muted and inline. Laid a liquid-glass card over a darkened radial floor so headline and CTA stay AA-legible across every frame of the video. Added a three-step “how it works” strip, a three-tier credit-metered pricing block and a waitlist form that writes straight into the <code>waitlist</code> table.</p></div>
+          <div class="card"><h3>Studio shell + Projects</h3><p>Built a nested route tree under <code>/studio</code> with a sticky left rail, breadcrumbs and a quiet grid background. The projects grid supports create, delete and click-through with a modal that enforces title, a ≤30-char category, a ≤500-char description and a forced choice from a 4×5 grid of twenty hand-picked lucide glyphs. Empty states use editorial copy with a single CTA, never stock illustration.</p></div>
+          <div class="card"><h3>Images CRUD</h3><p>Each project gets a tiled image grid with hover-delete, status pill (idle / queued / rendering / ready / failed) and click-through to the editor. The upload modal accepts PNG, JPG or WEBP up to 10MB with title and ≤500-char description, and writes files under <code>public/uploads/{projectId}/{imageId}/</code>. Server-side validation rejects oversize or wrong-MIME files with a clear message.</p></div>
+          <div class="card"><h3>Image editor</h3><p>Top half is a source / generated-loop split with click-to-fullscreen on both tiles and an ESC-to-close viewer. The initial setup form requires title, ≤500-char description and a prompt before submit unlocks, after which everything locks and only title and description become editable via an explicit Edit button. The bottom half is the version history with a refinement input, a confirm-and-regenerate modal, a one-in-flight 409 guard, a HELP modal explaining the model, and a shimmer placeholder that flashes while a render is in flight.</p></div>
+          <div class="card"><h3>Server-side prompt chain + jailbreak guard</h3><p>Added <code>lib/prompt-chain.ts</code> which assembles the system prompt, image metadata and the full chronological chain of prior comments into a single rendered prompt at send time, persisting it on the <code>comments.rendered_prompt</code> column. Each row’s chained prompt is viewable from the version history via a “show model context” disclosure, so the “context of all previous comments” requirement is verifiable rather than implied. A separate guard rejects jailbreak phrasing, off-topic generation requests (essays, code, recipes) and disallowed content categories with a 422 before any job is enqueued.</p></div>
+          <div class="card"><h3>Settings</h3><p>Built a settings page with a light/dark theme toggle that persists in both SQLite and localStorage and applies the <code>data-theme</code> attribute live. A credits gauge mirrors the watch-face arc, the contact section captures email and phone, and a clearly labelled demo billing form stores only the last four digits of any submitted card. A telemetry overlay toggle and a log-out stub round out the page.</p></div>
+          <div class="card"><h3>API surface + fake worker</h3><p>Wrote REST routes under <code>/api/*</code> for waitlist, projects, images, comments, settings and a read-only system-prompt endpoint, all server-rendered against the SQLite handle. A singleton worker module ticks every 1.5 seconds, picks up queued jobs, flips them through processing in roughly six seconds and writes <code>/demo/hero-loop.mp4</code> as the rendered output. The worker also updates each image’s <code>current_version_id</code> so the UI can play the latest successful render.</p></div>
+          <div class="card"><h3>End-to-end smoke test</h3><p>Booted the production build on a separate port and hit every important route: waitlist write, project create, image upload, initial comment, refinement comment, and a third comment that correctly returned 409 while one was in flight. Polled the image status from queued through processing to done within the expected window and confirmed the rendered video path was set on both the image and the comment. Cleaned the smoke-test rows back out of SQLite afterwards so the repo ships empty.</p></div>
+          <div class="card"><h3>Repo hygiene + docs</h3><p>Locked down <code>.gitignore</code> for env files, every SQLite variant, the uploads directory and editor noise. Shipped <code>.env.example</code> with documented variables and a README that maps each spec line to its implementation plus a real-vs-faked table for transparency. The diary stays in the root in kanban form, with five analysis passes above and a Done column of titled three-sentence summaries below.</p></div>
+        </div>
+        <div class="col"><h2>Notes</h2>
+          <div class="card"><h3>Source video is monochrome ink</h3><p>The river teal and signal red ARE the brand accents. Watch confirms tangerine. Use both at <5% coverage.</p></div>
+          <div class="card"><h3>Hard clamp video to 8.75s</h3><p>Keep the rest of the asset, just never play past it on the marketing page.</p></div>
+          <div class="card"><h3>Subagent critique reconciled</h3><p><b>Bull</b> wants: bigger scrub-discoverability, demo→action CTA, transparent system prompt. <b>Fence</b> wants: scrub robustness, credit/beta clarity, empty + error states, fullscreen exit affordance, file constraints. <b>Skeptic</b> wants: cut scroll-scrub, cut version-history, cut tiered pricing. <b>Decision:</b> keep scroll-scrub (it’s the moodboard’s soul) but ship a sticky-fallback if Safari janks; keep versions (the prompt explicitly requires it); keep pricing as marketing copy but ship a single visible “BETA — generations are demo loops” ribbon for honesty; add empty states, file-constraint hint, ESC-to-exit on fullscreen, and a help modal explaining the comment→regenerate model.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
